@@ -1,0 +1,49 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+header, footer {
+    background: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+}
+
+.mid-section {
+    background: #fff;
+    padding: 20px;
+    margin: 20px;
+}
+
+.mid-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.mid-section li {
+    margin: 8px 0;
+}
+
+.mid-section a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.mid-section a:hover {
+    text-decoration: underline;
+}
+
+input, button {
+    margin: 5px 0;
+    padding: 8px;
+}
+
+.error {
+    color: red;
+}
+
+.success {
+    color: green;
+}
