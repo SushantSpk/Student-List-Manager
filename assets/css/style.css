@@ -1,6 +1,13 @@
+html, body{
+    height: 100%;
+    margin: 0;
+}
+
 body {
     font-family: Arial;
     background: #f4f4f4;
+    display: flex;
+    flex-direction: column;
 }
 
 header, footer {
@@ -8,6 +15,10 @@ header, footer {
     color: #fff;
     text-align: center;
     padding: 10px;
+}
+
+footer{
+    margin-top: auto;
 }
 
 .mid-section {
