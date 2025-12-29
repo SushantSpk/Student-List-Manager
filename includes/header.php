@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Portfolio Manager</title>
-    <link rel="stylesheet" href="/Portfolio Manager/assets/css/style.css">
+    <title>Student List</title>
+    <link rel="stylesheet" href="/Student List Manager/assets/css/style.css">
 </head>
 <body>
 
 <header>
-    <h1>Student Portfolio Manager</h1>
+    <h1>Student List Application</h1>
 </header>

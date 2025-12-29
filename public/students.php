@@ -1,36 +1,31 @@
 <?php
-require_once '../includes/header.php';
+require '../db/db.php';
+include '../includes/header.php';
 
-$file = '../data/students.txt';
+$stmt = $pdo->query("SELECT * FROM students");
 ?>
 
 <section class="mid-section">
-    <h2>Student List</h2>
+<table>
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Course</th>
+    <th>Actions</th>
+</tr>
 
-    <?php
-    if (file_exists($file)) {
-        $lines = file($file, FILE_IGNORE_NEW_LINES);
-
-        foreach ($lines as $line) {
-            list($name, $email, $skills) = explode('|', $line);
-            $skillsArray = explode(',', $skills);
-
-            echo "<p><strong>Name:</strong> $name</p>";
-            echo "<p><strong>Email:</strong> $email</p>";
-            echo "<p><strong>Skills:</strong></p><ul>";
-
-            foreach ($skillsArray as $skill) {
-                echo "<li>$skill</li>";
-            }
-
-            echo "</ul><hr>";
-        }
-    } else {
-        echo "<p>No students found.</p>";
-    }
-    ?>
+<?php while ($row = $stmt->fetch()): ?>
+<tr>
+    <td><?= htmlspecialchars($row['name']) ?></td>
+    <td><?= htmlspecialchars($row['email']) ?></td>
+    <td><?= htmlspecialchars($row['course']) ?></td>
+    <td>
+        <a href="edit_student.php?id=<?= $row['id'] ?>">Edit</a> |
+        <a href="delete_student.php?id=<?= $row['id'] ?>">Delete</a>
+    </td>
+</tr>
+<?php endwhile; ?>
+</table>
 </section>
 
-<?php
-require_once '../includes/footer.php';
-?>
+<?php include '../includes/footer.php'; ?>

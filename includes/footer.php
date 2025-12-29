@@ -1,5 +1,5 @@
 <footer>
-    <p>&copy; <?php echo date('Y'); ?> Portfolio Manager</p>
+    <p>&copy; <?php echo date('Y'); ?> Student List</p>
 </footer>
 
 </body>

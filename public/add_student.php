@@ -1,69 +1,30 @@
 <?php
-require_once '../includes/header.php';
-
-$error = '';
-$success = '';
-
-function formatName($name) {
-    return ucwords(strtolower(trim($name)));
-}
-
-function validateEmail($email) {
-    return filter_var($email, FILTER_VALIDATE_EMAIL);
-}
-
-function cleanSkills($string) {
-    $skills = explode(',', $string);
-    return array_map('trim', $skills);
-}
-
-function saveStudent($name, $email, $skillsArray) {
-    $line = $name . '|' . $email . '|' . implode(',', $skillsArray) . PHP_EOL;
-    file_put_contents('../data/students.txt', $line, FILE_APPEND);
-}
+require '../db/db.php';
+include '../includes/header.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
-        $name = formatName($_POST['name'] ?? '');
-        $email = $_POST['email'] ?? '';
-        $skillsInput = $_POST['skills'] ?? '';
-
-        if ($name === '' || $email === '' || $skillsInput === '') {
-            throw new Exception('All fields are required.');
-        }
-
-        if (!validateEmail($email)) {
-            throw new Exception('Invalid email format.');
-        }
-
-        $skillsArray = cleanSkills($skillsInput);
-
-        saveStudent($name, $email, $skillsArray);
-
-        $success = 'Student saved successfully.';
-    } catch (Exception $e) {
-        $error = $e->getMessage();
-    }
+    $stmt = $pdo->prepare(
+        "INSERT INTO students (name, email, course) VALUES (?, ?, ?)"
+    );
+    $stmt->execute([
+        $_POST['name'],
+        $_POST['email'],
+        $_POST['course']
+    ]);
+    header('Location: students.php');
 }
 ?>
 
 <section class="mid-section">
-    <form method="POST">
-        <input type="text" name="name" placeholder="Name">
-        <input type="email" name="email" placeholder="Email">
-        <input type="text" name="skills" placeholder="Skills (comma separated)">
-        <button type="submit">Save</button>
-
-        <?php if ($error): ?>
-            <p class="error"><?php echo htmlspecialchars($error); ?></p>
-        <?php endif; ?>
-
-        <?php if ($success): ?>
-            <p class="success"><?php echo htmlspecialchars($success); ?></p>
-        <?php endif; ?>
-    </form>
+<form method="POST">
+    <label for="name">Name:</label>
+    <input name="name" placeholder="Enter Your Name">
+    <label for="email">E-mail:</label>
+    <input name="email" placeholder="Enter Your Email">
+    <label for="course">Course:</label>
+    <input name="course" placeholder="Enter Your Course">
+    <button>Add</button>
+</form>
 </section>
 
-<?php
-require_once '../includes/footer.php';
-?>
+<?php include '../includes/footer.php'; ?>

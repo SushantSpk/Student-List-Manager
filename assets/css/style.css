@@ -1,13 +1,13 @@
 body {
-    font-family: Arial, sans-serif;
+    font-family: Arial;
     background: #f4f4f4;
 }
 
 header, footer {
     background: #333;
     color: #fff;
-    padding: 10px;
     text-align: center;
+    padding: 10px;
 }
 
 .mid-section {
@@ -17,33 +17,54 @@ header, footer {
 }
 
 .mid-section ul {
+    display: flex;
+    justify-content: center;
     list-style: none;
     padding-left: 0;
 }
 
 .mid-section li {
-    margin: 8px 0;
+    display: flex;
+    margin: 20px;
+    padding: 10px 20px;
+    background-color: #f0f0ff;
+    border-radius: 10px;
+    border: 2px solid black;
 }
 
-.mid-section a {
-    text-decoration: none;
-    color: #333;
-    font-weight: bold;
+button, a {
+    display: inline-block;
+    margin: 20px;
+    padding: 10px 20px;
+    background-color: #f0f0ff;
+    border-radius: 10px;
+}
+
+input {
+    display: flex;
+    margin: 10px;
+    padding: 10px 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
 }
 
 .mid-section a:hover {
     text-decoration: underline;
 }
 
-input, button {
-    margin: 5px 0;
-    padding: 8px;
+.mid-section button:hover {
+    text-decoration: underline;
 }
 
-.error {
-    color: red;
-}
-
-.success {
-    color: green;
+a {
+    text-decoration: none;
+    font-weight: bold;
 }
